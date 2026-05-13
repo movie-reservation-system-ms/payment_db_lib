@@ -1,0 +1,92 @@
+
+syntax = "proto3";
+
+package payment_service.read;
+
+option go_package = "github.com/movie-reservation-system-ms/payment_db_lib/;payment_model";
+
+import "payment.proto";
+import "google/protobuf/timestamp.proto";
+
+/*
+|--------------------------------------------------------------------------
+| Payment Read Service
+|--------------------------------------------------------------------------
+|
+| Read-only APIs for payment management system.
+|
+| Responsibilities:
+| - Fetch payment details
+| - Fetch payment status
+|
+|--------------------------------------------------------------------------
+| REST Reference
+|--------------------------------------------------------------------------
+|
+| GET /payments/{id}
+|
+|--------------------------------------------------------------------------
+*/
+
+service PaymentReadService {
+
+  /*
+  |--------------------------------------------------------------------------
+  | Get Payment By ID
+  |--------------------------------------------------------------------------
+  |
+  | Fetch payment details and status.
+  |
+  | REST:
+  | GET /payments/{id}
+  |
+  */
+  rpc GetPaymentById(GetPaymentByIdRequest) returns (GetPaymentByIdResponse);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Get Payment By User ID
+  |--------------------------------------------------------------------------
+  |
+  | Fetch payment details and status.
+  |
+  | REST:
+  | GET /payments/
+  |
+  */
+  rpc GetPaymentByUserId(GetPaymentByUserIdRequest) returns (GetPaymentByUserIdResponse);
+}
+/*
+|--------------------------------------------------------------------------
+| Get Payment By ID
+|--------------------------------------------------------------------------
+*/
+
+message GetPaymentByIdRequest {
+
+  // Payment identifier
+  string payment_id = 1;
+}
+
+message GetPaymentByIdResponse {
+
+  // Payment entity
+  payment_service.model.Payment payment = 1;
+}
+/*
+|--------------------------------------------------------------------------
+| Get Payment By User ID
+|--------------------------------------------------------------------------
+*/
+
+message GetPaymentByUserIdRequest {
+
+  // Payment identifier
+  string user_id = 1;
+}
+
+message GetPaymentByUserIdResponse {
+
+  // Payment entity
+  repeated payment_service.model.Payment payment = 1;
+}

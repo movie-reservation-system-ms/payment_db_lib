@@ -1,0 +1,69 @@
+
+syntax = "proto3";
+
+package payment_service.model;
+
+option go_package = "github.com/movie-reservation-system-ms/payment_db_lib/;payment_model";
+
+import "google/protobuf/timestamp.proto";
+
+/*
+|--------------------------------------------------------------------------
+| Payment Status
+|--------------------------------------------------------------------------
+*/
+enum PaymentStatus {
+  PAYMENT_STATUS_UNSPECIFIED = 0;
+  PAYMENT_STATUS_PENDING = 1;
+  PAYMENT_STATUS_PROCESSING = 2;
+  PAYMENT_STATUS_SUCCESS = 3;
+  PAYMENT_STATUS_FAILED = 4;
+  PAYMENT_STATUS_REFUNDED = 5;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Payment Entity
+|--------------------------------------------------------------------------
+*/
+message Payment {
+
+  // Payment identifier
+  string payment_id = 1;
+
+  // Booking identifier
+  string booking_id = 2;
+
+  // User identifier
+  string user_id = 3;
+
+  // Payment amount
+  double amount = 4;
+
+  // Currency
+  //
+  // Example:
+  // INR
+  // USD
+  string currency = 5;
+
+  // Payment provider
+  //
+  // Example:
+  // Razorpay
+  // Stripe
+  // PayPal
+  string provider = 6;
+
+  // Provider transaction identifier
+  string transaction_id = 7;
+
+  // Current payment status
+  PaymentStatus status = 8;
+
+  // Payment creation timestamp
+  google.protobuf.Timestamp created_at = 9;
+
+  // Payment update timestamp
+  google.protobuf.Timestamp updated_at = 10;
+}

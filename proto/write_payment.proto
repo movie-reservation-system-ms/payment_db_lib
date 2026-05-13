@@ -1,0 +1,179 @@
+syntax = "proto3";
+
+package payment_service.write;
+
+option go_package = "github.com/movie-reservation-system-ms/payment_db_lib/;payment_model";
+
+import "payment.proto";
+import "google/protobuf/empty.proto";
+
+/*
+|--------------------------------------------------------------------------
+| Payment Write Service
+|--------------------------------------------------------------------------
+|
+| Write APIs for payment management system.
+|
+| Responsibilities:
+| - Initiate payments
+| - Verify payments
+| - Refund payments
+| - Handle payment webhooks
+|
+|--------------------------------------------------------------------------
+| REST Reference
+|--------------------------------------------------------------------------
+|
+| POST /payments
+| POST /payments/{id}/verify
+| POST /payments/{id}/refund
+| POST /webhooks/payment
+|
+|--------------------------------------------------------------------------
+*/
+
+service PaymentWriteService {
+
+  /*
+  |--------------------------------------------------------------------------
+  | Initiate Payment
+  |--------------------------------------------------------------------------
+  |
+  | Creates payment request.
+  |
+  | REST:
+  | POST /payments
+  |
+  */
+  rpc InitiatePayment(InitiatePaymentRequest) returns (google.protobuf.Empty);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Verify Payment
+  |--------------------------------------------------------------------------
+  |
+  | Verifies completed payment.
+  |
+  | REST:
+  | POST /payments/{id}/verify
+  |
+  */
+  rpc VerifyPayment(VerifyPaymentRequest) returns (google.protobuf.Empty);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Refund Payment
+  |--------------------------------------------------------------------------
+  |
+  | Refunds completed payment.
+  |
+  | REST:
+  | POST /payments/{id}/refund
+  |
+  */
+  rpc RefundPayment(RefundPaymentRequest) returns (google.protobuf.Empty);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Payment Webhook
+  |--------------------------------------------------------------------------
+  |
+  | Handles payment gateway callbacks.
+  |
+  | REST:
+  | POST /webhooks/payment
+  |
+  */
+  rpc HandlePaymentWebhook(HandlePaymentWebhookRequest)
+      returns (google.protobuf.Empty);
+}
+/*
+|--------------------------------------------------------------------------
+| Initiate Payment
+|--------------------------------------------------------------------------
+*/
+
+message InitiatePaymentRequest {
+
+  // Booking identifier
+  string booking_id = 1;
+
+  // User identifier
+  string user_id = 2;
+
+  // Payment amount
+  double amount = 3;
+
+  // Currency
+  //
+  // Example:
+  // INR
+  string currency = 4;
+
+  // Payment provider
+  //
+  // Example:
+  // Razorpay
+  // Stripe
+  string provider = 5;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Verify Payment
+|--------------------------------------------------------------------------
+*/
+
+message VerifyPaymentRequest {
+
+  // Payment identifier
+  string payment_id = 1;
+
+  // Provider transaction identifier
+  string transaction_id = 2;
+
+  // Provider signature
+  string signature = 3;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Refund Payment
+|--------------------------------------------------------------------------
+*/
+
+message RefundPaymentRequest {
+
+  // Payment identifier
+  string payment_id = 1;
+
+  // Refund reason
+  optional string reason = 2;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Payment Webhook
+|--------------------------------------------------------------------------
+*/
+
+message HandlePaymentWebhookRequest {
+
+  // Provider name
+  string provider = 1;
+
+  // Event type
+  //
+  // Example:
+  // payment.success
+  // payment.failed
+  string event = 2;
+
+  // Provider payload
+  string payload = 3;
+
+  // Provider signature
+  string signature = 4;
+}
